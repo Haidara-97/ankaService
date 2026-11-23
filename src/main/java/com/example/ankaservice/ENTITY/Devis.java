@@ -46,7 +46,7 @@ public class Devis {
         private List<ElementDevis> elements;
 
         @OneToOne(mappedBy = "devis")
-        private Paiement paiement;
+        private PaiementPrestation paiement;
 
         @OneToMany(mappedBy = "devis")
         private List<RevisionDevis> revisions;
@@ -126,11 +126,11 @@ public class Devis {
                 this.elements = elements;
         }
 
-        public Paiement getPaiement() {
+        public PaiementPrestation getPaiement() {
                 return paiement;
         }
 
-        public void setPaiement(Paiement paiement) {
+        public void setPaiement(PaiementPrestation paiement) {
                 this.paiement = paiement;
         }
 

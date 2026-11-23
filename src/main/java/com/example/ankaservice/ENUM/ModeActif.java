@@ -1,6 +1,6 @@
 package com.example.ankaservice.ENUM;
 
 public enum ModeActif {
-    UTILISATEUR_Simple,
+    UTILISATEUR_SIMPLE,
     PRESTATAIRE,
 }

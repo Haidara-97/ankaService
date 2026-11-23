@@ -1,0 +1,12 @@
+package com.example.ankaservice.DTO.Request;
+
+import jakarta.validation.constraints.NotBlank;
+import jakarta.validation.constraints.Size;
+
+public class DTORequestCatService {
+    @NotBlank(message = "Le nom de la catégorie est obligatoire")
+    @Size(max = 255, message = "Le nom ne doit pas dépasser 255 caractères")
+    private String nomCategorie;
+
+    private String descriptionCategirie;
+}

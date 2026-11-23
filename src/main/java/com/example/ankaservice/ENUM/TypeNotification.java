@@ -1,0 +1,17 @@
+package com.example.ankaservice.ENUM;
+
+public enum TypeNotification {
+    DEMANDE_SERVICE,
+    DEMANDE_ACCEPTEE,
+    DEMANDE_REJETEE,
+    DEVIS_RECU,
+    REVISION_DEVIS,
+    PAIEMENT,
+    NOUVEAU_MESSAGE,
+    PRESTATION_TERMINEE,
+    NOUVEL_AVIS,
+    RECLAMMATION,
+    VALIDATION_PRESTATAIRE
+
+
+}

@@ -33,7 +33,7 @@ public class ServicePrestataire {
     // Relation avec le service
     @ManyToOne(fetch = FetchType.LAZY, optional = false)
     @JoinColumn(name = "idService", nullable = false)
-    private Service service;
+    private ServicePropose service;
 
     // Relation avec le prestataire
     @ManyToOne(fetch = FetchType.LAZY, optional = false)

@@ -11,4 +11,6 @@ public class DTORequestVille {
 
     @NotNull(message = "Le pays est obligatoire")
     private Long idPays;
+
+
 }

@@ -9,7 +9,6 @@ import java.util.List;
 
 @Entity
 @Table(name = "Prestation")
-@Data
 public class Prestation {
 
         @Id
@@ -39,6 +38,9 @@ public class Prestation {
 
         @OneToOne(mappedBy = "prestation")
         private SessionDiscussion session;
+
+        @OneToOne(mappedBy = "prestation")
+        private LieuIntervention lieuIntervention;
 
         // Les getters et setters
 
@@ -107,6 +109,14 @@ public class Prestation {
 
         public void setSession(SessionDiscussion session) {
                 this.session = session;
+        }
+
+        public LieuIntervention getLieuIntervention() {
+                return lieuIntervention;
+        }
+
+        public void setLieuIntervention(LieuIntervention lieuIntervention) {
+                this.lieuIntervention = lieuIntervention;
         }
 }
 

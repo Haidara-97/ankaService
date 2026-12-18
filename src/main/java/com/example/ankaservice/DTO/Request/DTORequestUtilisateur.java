@@ -20,7 +20,8 @@ public class DTORequestUtilisateur {
 
     private String photoProfil;
 
-    @NotBlank(message = "L'adresse e-mail est obligatoire")
+    private Long idVille;
+
     @Email(message = "L'adresse e-mail est invalide")
     private String email;
 

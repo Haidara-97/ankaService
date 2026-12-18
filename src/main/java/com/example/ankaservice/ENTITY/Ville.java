@@ -14,37 +14,38 @@ public class Ville {
         @Id
         @GeneratedValue(strategy = GenerationType.IDENTITY)
         @Column(name = "idVille")
-        private Long id;
+        private Long idVille;
 
-        @Column(name = "nomVile", nullable = false)
-        private String name;
+        @Column(name = "nomVille", nullable = false)
+        private String nomVille;
 
         @ManyToOne
         @JoinColumn(name = "idPays")
         private Pays pays;
 
         @OneToMany(mappedBy = "ville")
-        private List<Utilisateur> users;
+        private List<Utilisateur> utilisateurs;
 
         @OneToMany(mappedBy = "ville")
         private List<ZoneDeService> serviceZones = new ArrayList<>();
 
         // les getters et setters
 
-        public Long getId() {
-                return id;
+
+        public Long getIdVille() {
+                return idVille;
         }
 
-        public void setId(Long id) {
-                this.id = id;
+        public void setIdVille(Long idVille) {
+                this.idVille = idVille;
         }
 
-        public String getName() {
-                return name;
+        public String getNomVille() {
+                return nomVille;
         }
 
-        public void setName(String name) {
-                this.name = name;
+        public void setNomVille(String nomVille) {
+                this.nomVille = nomVille;
         }
 
         public Pays getPays() {
@@ -55,12 +56,12 @@ public class Ville {
                 this.pays = pays;
         }
 
-        public List<Utilisateur> getUsers() {
-                return users;
+        public List<Utilisateur> getUtilisateurs() {
+                return utilisateurs;
         }
 
-        public void setUsers(List<Utilisateur> users) {
-                this.users = users;
+        public void setUtilisateurs(List<Utilisateur> utilisateurs) {
+                this.utilisateurs = utilisateurs;
         }
 
         public List<ZoneDeService> getServiceZones() {

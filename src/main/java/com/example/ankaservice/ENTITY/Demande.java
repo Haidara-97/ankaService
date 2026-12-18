@@ -27,8 +27,8 @@ public class Demande {
         private Utilisateur utilisateur;
 
         @ManyToOne
-        @JoinColumn(name = "service")
-        private Service service;
+        @JoinColumn(name = "idService")
+        private ServicePropose service;
 
         @ManyToOne
         @JoinColumn(name = "idPrestataire")

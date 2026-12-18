@@ -8,4 +8,28 @@ public class DTORequestPaiementAbonnement {
     private MoyenPaiement moyenPaiement;
 
     private String numeroTelephone;
+
+    public Long getIdAbonnement() {
+        return idAbonnement;
+    }
+
+    public void setIdAbonnement(Long idAbonnement) {
+        this.idAbonnement = idAbonnement;
+    }
+
+    public MoyenPaiement getMoyenPaiement() {
+        return moyenPaiement;
+    }
+
+    public void setMoyenPaiement(MoyenPaiement moyenPaiement) {
+        this.moyenPaiement = moyenPaiement;
+    }
+
+    public String getNumeroTelephone() {
+        return numeroTelephone;
+    }
+
+    public void setNumeroTelephone(String numeroTelephone) {
+        this.numeroTelephone = numeroTelephone;
+    }
 }

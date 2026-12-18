@@ -10,4 +10,45 @@ public class DTOResponseOffreAbonnementPublic {
     private Integer dureeJours;
 
     private Double prix;
+
+
+    public Long getIdOffre() {
+        return idOffre;
+    }
+
+    public void setIdOffre(Long idOffre) {
+        this.idOffre = idOffre;
+    }
+
+    public String getNomOffre() {
+        return nomOffre;
+    }
+
+    public void setNomOffre(String nomOffre) {
+        this.nomOffre = nomOffre;
+    }
+
+    public String getDescription() {
+        return description;
+    }
+
+    public void setDescription(String description) {
+        this.description = description;
+    }
+
+    public Integer getDureeJours() {
+        return dureeJours;
+    }
+
+    public void setDureeJours(Integer dureeJours) {
+        this.dureeJours = dureeJours;
+    }
+
+    public Double getPrix() {
+        return prix;
+    }
+
+    public void setPrix(Double prix) {
+        this.prix = prix;
+    }
 }

@@ -28,11 +28,11 @@ public class ZoneDeService {
         @Column(name = "rayonKm", nullable = false)
         private Double rayonKm;
 
-        @ManyToOne(fetch = FetchType.LAZY)
+        @ManyToOne(fetch = FetchType.LAZY, optional = false)
         @JoinColumn(name = "idVille", nullable = false)
         private Ville ville;
 
-        @ManyToOne(fetch = FetchType.LAZY)
+        @ManyToOne(fetch = FetchType.LAZY, optional = false)
         @JoinColumn(name = "idPrestataire", nullable = false)
         private Prestataire prestataire;
 

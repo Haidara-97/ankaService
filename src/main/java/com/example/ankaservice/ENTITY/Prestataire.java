@@ -1,8 +1,10 @@
 package com.example.ankaservice.ENTITY;
+import com.example.ankaservice.ENUM.Disponibilite;
 import com.example.ankaservice.ENUM.StatutVerificationProfil;
 import com.example.ankaservice.ENUM.TypePieceIdentite;
 import jakarta.persistence.*;
-import lombok.Data;
+import jakarta.validation.constraints.NotBlank;
+import jakarta.validation.constraints.NotNull;
 
 import java.util.ArrayList;
 import java.util.HashSet;
@@ -11,7 +13,7 @@ import java.util.Set;
 
 @Entity
 @Table(name = "Prestataire")
-@Data
+
 
 public class Prestataire {
 
@@ -30,15 +32,18 @@ public class Prestataire {
         @Column(name = "anneExperience")
         private Integer anneeExperience;
 
-        @Column(name = "disponibilité")
-        private Boolean disponibilite;
+        @Enumerated(EnumType.STRING)
+        @Column(name = "disponibilite", nullable = false)
+        private Disponibilite disponibilite = Disponibilite.DISPONIBLE;
 
+        @NotNull
         @Column(name = "typePieceIdentite")
         @Enumerated(EnumType.STRING)
         private TypePieceIdentite typePieceIdentite;
 
-        @Column(name = "pieceIentite")
-        private String urlPieceIdentite;  // URL du document
+        @NotBlank
+        @Column(name = "cheminPieceIdentite", nullable = false)
+        private String cheminPieceIdentite;  // URL du document
 
         @Column(name = "noteMoyenne")
         private Double noteMoyenne;
@@ -46,19 +51,21 @@ public class Prestataire {
         @Column(name = "motifRejet", columnDefinition = "TEXT")
         private String motifRejet;
 
-        @Column(name = "statutVerificationProfil")
+        @NotNull
         @Enumerated(EnumType.STRING)
-        private StatutVerificationProfil statutVerification;  // EN_ATTENTE, VERIFIE, REJETE
+        @Column(name = "statutVerification", nullable = false)
+        private StatutVerificationProfil statutVerification =
+                StatutVerificationProfil.EN_ATTENTE;
 
         // Relations
         @OneToMany(mappedBy = "prestataire")
-        private List<PorteFolioPrestataire> portfolios;
+        private List<PorteFolioPrestataire> portfolios = new ArrayList<>();
 
         @OneToMany(mappedBy = "prestataire")
-        private List<Demande> demandes;
+        private List<Demande> demandes = new ArrayList<>();
 
         @OneToMany(mappedBy = "prestataire")
-        private List<Discussion> discussions;
+        private List<Discussion> discussions = new ArrayList<>();
 
         @OneToMany(mappedBy = "prestataire")
         private Set<ServicePrestataire> servicesProposes = new HashSet<>();
@@ -108,11 +115,11 @@ public class Prestataire {
                 this.anneeExperience = anneeExperience;
         }
 
-        public Boolean getDisponibilite() {
+        public Disponibilite getDisponibilite() {
                 return disponibilite;
         }
 
-        public void setDisponibilite(Boolean disponibilite) {
+        public void setDisponibilite(Disponibilite disponibilite) {
                 this.disponibilite = disponibilite;
         }
 
@@ -124,12 +131,12 @@ public class Prestataire {
                 this.typePieceIdentite = typePieceIdentite;
         }
 
-        public String getUrlPieceIdentite() {
-                return urlPieceIdentite;
+        public String getCheminPieceIdentite() {
+                return cheminPieceIdentite;
         }
 
-        public void setUrlPieceIdentite(String urlPieceIdentite) {
-                this.urlPieceIdentite = urlPieceIdentite;
+        public void setCheminPieceIdentite(String cheminPieceIdentite) {
+                this.cheminPieceIdentite = cheminPieceIdentite;
         }
 
         public Double getNoteMoyenne() {

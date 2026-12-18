@@ -22,5 +22,5 @@ public class CategorieService {
         private String description;
 
         @OneToMany(mappedBy = "categorie")
-        private List<Service> services;
+        private List<ServicePropose> services;
 }

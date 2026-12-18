@@ -5,7 +5,10 @@ import org.hibernate.annotations.CreationTimestamp;
 
 
 import jakarta.persistence.*;
-import lombok.Data;
+import lombok.Getter;
+import lombok.Setter;
+import lombok.EqualsAndHashCode;
+import lombok.ToString;
 
 import java.time.LocalDateTime;
 import java.util.ArrayList;
@@ -15,11 +18,16 @@ import java.util.Set;
 
 @Entity
 @Table(name = "Utilisateur")
-@Data
+@Getter
+@Setter
+@EqualsAndHashCode(onlyExplicitlyIncluded = true)
+@ToString(onlyExplicitlyIncluded = true)
 public class Utilisateur {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     @Column(name = "idUtilisateur")
+    @EqualsAndHashCode.Include
+    @ToString.Include
     private Long idUtilisateur;
 
     @Column(name = "prenomUtilisateur", nullable = false)
@@ -37,8 +45,11 @@ public class Utilisateur {
     @Column(name = "photoprofil")
     private String photoProfil;
 
-    @Column(name = "email")
+    @Column(name = "email", unique = true)
     private String email;
+
+    @Column(nullable = false)
+    private boolean telephoneVerifie = false;
 
     @CreationTimestamp
     @Column(name = "dateInscription", updatable = false)
@@ -46,7 +57,7 @@ public class Utilisateur {
 
     @Column(name = "statutUtilisateur")
     @Enumerated(EnumType.STRING)
-    private StatutUtilisateur statutUtilisateur;  // ACTIF, BLOQUE, EN_ATTENTE
+    private StatutUtilisateur statutUtilisateur;
 
     // Les relations
 
@@ -217,14 +228,6 @@ public class Utilisateur {
         this.modeActif = modeActif;
     }
 
-    public ModeActif getmodeActif() {
-        return modeActif;
-    }
-
-    public void setmodeActif(ModeActif modeActif) {
-        this.modeActif = modeActif;
-    }
-
     public List<Reclammations> getReclammations() {
         return reclammations;
     }
@@ -239,6 +242,14 @@ public class Utilisateur {
 
     public void setVerificationsEffectuees(List<HistoriqueVerificationPrestataire> verificationsEffectuees) {
         this.verificationsEffectuees = verificationsEffectuees;
+    }
+
+    public boolean isTelephoneVerifie() {
+        return telephoneVerifie;
+    }
+
+    public void setTelephoneVerifie(boolean telephoneVerifie) {
+        this.telephoneVerifie = telephoneVerifie;
     }
 }
 

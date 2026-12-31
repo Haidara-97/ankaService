@@ -1,12 +1,16 @@
 package com.example.ankaservice.DTO.Request;
 
 import jakarta.validation.constraints.NotNull;
+import jakarta.validation.constraints.Positive;
+import jakarta.validation.constraints.PositiveOrZero;
 
 public class DTORequestMediaPorteFolio {
     @NotNull
+    @Positive(message = "L'identifiant du portfolio doit être positif.")
     private Long idPorteFolio;
 
     @NotNull
+    @PositiveOrZero(message = "L'ordre doit être positif ou nul.")
     private Integer ordre;
 
 

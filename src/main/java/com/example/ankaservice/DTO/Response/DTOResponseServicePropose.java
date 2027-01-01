@@ -1,6 +1,9 @@
 package com.example.ankaservice.DTO.Response;
 
-public class DTOResponseService {
+import com.example.ankaservice.ENUM.StatutServicePrestataire;
+import com.example.ankaservice.ENUM.StatutServicePropose;
+
+public class DTOResponseServicePropose {
     private Long idService;
 
     private String nomService;
@@ -10,6 +13,8 @@ public class DTOResponseService {
     private Long idCategorie;
 
     private String nomCategorie;
+
+    private StatutServicePropose statutServicePropose;
 
     public Long getIdService() {
         return idService;
@@ -49,5 +54,13 @@ public class DTOResponseService {
 
     public void setNomCategorie(String nomCategorie) {
         this.nomCategorie = nomCategorie;
+    }
+
+    public StatutServicePropose getStatutServicePropose() {
+        return statutServicePropose;
+    }
+
+    public void setStatutServicePropose(StatutServicePropose statutServicePropose) {
+        this.statutServicePropose = statutServicePropose;
     }
 }

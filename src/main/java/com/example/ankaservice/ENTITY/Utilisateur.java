@@ -90,6 +90,9 @@ public class Utilisateur {
     @Column(name = "modeActif")
     private ModeActif modeActif;
 
+    @Column(nullable = false)
+    private boolean changementMotDePasseObligatoire = false;
+
     @OneToMany(mappedBy = "utilisateur", cascade = CascadeType.ALL)
     private List<Reclammations> reclammations;
 
@@ -250,6 +253,14 @@ public class Utilisateur {
 
     public void setTelephoneVerifie(boolean telephoneVerifie) {
         this.telephoneVerifie = telephoneVerifie;
+    }
+
+    public boolean isChangementMotDePasseObligatoire() {
+        return changementMotDePasseObligatoire;
+    }
+
+    public void setChangementMotDePasseObligatoire(boolean changementMotDePasseObligatoire) {
+        this.changementMotDePasseObligatoire = changementMotDePasseObligatoire;
     }
 }
 

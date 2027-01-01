@@ -24,6 +24,12 @@ public class NotificationUtilisateur {
         @JoinColumn(name = "idUtilisateur")
         private Utilisateur utilisateur;
 
+        @Column(name = "titreAffiche")
+        private String titreAffiche;
+
+        @Column(name = "contenuAffiche", columnDefinition = "TEXT")
+        private String contenuAffiche;
+
         @CreationTimestamp
         @Column(name = "dateEnvoie", updatable = false)
         private LocalDateTime dateEnvoie;

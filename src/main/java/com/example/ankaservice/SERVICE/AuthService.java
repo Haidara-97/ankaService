@@ -134,7 +134,8 @@ public class AuthService {
         return new DTOResponseConnexion(
                 accessToken,
                 refreshToken,
-                "Bearer"
+                "Bearer",
+                utilisateur.isChangementMotDePasseObligatoire()
         );
     }
 

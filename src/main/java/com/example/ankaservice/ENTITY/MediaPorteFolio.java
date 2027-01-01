@@ -1,6 +1,9 @@
 package com.example.ankaservice.ENTITY;
 
+import com.example.ankaservice.ENUM.StatutVerificationProfil;
+import com.example.ankaservice.ENUM.TypeMedia;
 import jakarta.persistence.*;
+import jakarta.validation.constraints.NotNull;
 import lombok.Data;
 
 @Entity
@@ -14,8 +17,10 @@ public class MediaPorteFolio {
         @Column(name = "idMedia")
         private Long idMedia;
 
-        @Column(name = "typeMedia")
-        private String mediaType;  // IMAGE, VIDEO, PDF
+        @NotNull
+        @Enumerated(EnumType.STRING)
+        @Column(name = "typeMedia", nullable = false)
+        private TypeMedia typeMedia;
 
         @Column(name = "urlMedia")
         private String mediaUrl;
@@ -38,12 +43,13 @@ public class MediaPorteFolio {
                 this.idMedia = idMedia;
         }
 
-        public String getMediaType() {
-                return mediaType;
+
+        public @NotNull TypeMedia getTypeMedia() {
+                return typeMedia;
         }
 
-        public void setMediaType(String mediaType) {
-                this.mediaType = mediaType;
+        public void setTypeMedia(@NotNull TypeMedia typeMedia) {
+                this.typeMedia = typeMedia;
         }
 
         public String getMediaUrl() {

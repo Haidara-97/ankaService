@@ -5,6 +5,8 @@ import lombok.Data;
 import org.hibernate.annotations.CreationTimestamp;
 
 import java.time.LocalDateTime;
+import java.util.ArrayList;
+import java.util.List;
 
 @Entity
 @Table(name = "Discussion")
@@ -33,8 +35,8 @@ public class Discussion {
         @JoinColumn(name = "idPrestataire")
         private Prestataire prestataire;
 
-        @OneToOne(mappedBy = "discussion")
-        private SessionDiscussion session;
+        @OneToMany(mappedBy = "discussion")
+        private List<SessionDiscussion> sessions = new ArrayList<>();
 
         // Les getters et les setters
 
@@ -79,11 +81,11 @@ public class Discussion {
                 this.prestataire = prestataire;
         }
 
-        public SessionDiscussion getSession() {
-                return session;
+        public List<SessionDiscussion> getSessions() {
+                return sessions;
         }
 
-        public void setSession(SessionDiscussion session) {
-                this.session = session;
+        public void setSessions(List<SessionDiscussion> sessions) {
+                this.sessions = sessions;
         }
 }

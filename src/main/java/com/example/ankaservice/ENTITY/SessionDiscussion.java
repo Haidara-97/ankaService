@@ -31,8 +31,8 @@ public class SessionDiscussion {
         @JoinColumn(name = "idPrestation")
         private Prestation prestation;
 
-        @OneToOne
-        @JoinColumn(name = "idDiscussion")
+        @ManyToOne(fetch = FetchType.LAZY, optional = false)
+        @JoinColumn(name = "idDiscussion", nullable = false)
         private Discussion discussion;
 
         @OneToMany(mappedBy = "session")

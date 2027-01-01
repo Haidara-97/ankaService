@@ -1,5 +1,7 @@
 package com.example.ankaservice.ENTITY;
 
+import com.example.ankaservice.ENUM.StatutServicePrestataire;
+import com.example.ankaservice.ENUM.StatutServicePropose;
 import jakarta.persistence.*;
 import lombok.Data;
 
@@ -35,6 +37,10 @@ public class ServicePropose {
         // Relation avec les demandes
         @OneToMany(mappedBy = "service")
         private Set<Demande> demandes = new HashSet<>();
+
+        @Enumerated(EnumType.STRING)
+        @Column(name = "statut", nullable = false)
+        private StatutServicePropose statutServicePropose;
 
         // les getters et setters
 
@@ -86,5 +92,13 @@ public class ServicePropose {
 
         public void setServicesPrestataires(Set<ServicePrestataire> servicesPrestataires) {
                 this.servicesPrestataires = servicesPrestataires;
+        }
+
+        public StatutServicePropose getStatutServicePropose() {
+                return statutServicePropose;
+        }
+
+        public void setStatutServicePropose(StatutServicePropose statutServicePropose) {
+                this.statutServicePropose = statutServicePropose;
         }
 }

@@ -30,6 +30,12 @@ public class SecurityConfig {
                         "/api/inscriptions/verification-telephone",
                         "/api/inscriptions/renvoi-code"
                 ).permitAll()
+                .requestMatchers(
+                        "/api/administrateurs",
+                        "/api/administrateurs/**"
+                )
+                .hasAuthority("ROLE_SUPER_ADMINISTRATEUR")
+
                 .anyRequest().authenticated()
         );
 

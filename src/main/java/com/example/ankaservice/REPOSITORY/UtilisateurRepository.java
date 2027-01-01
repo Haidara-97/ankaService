@@ -32,4 +32,6 @@ public interface UtilisateurRepository extends JpaRepository<Utilisateur, Long> 
        """)
     Optional<Utilisateur> trouverParIdAvecRoles(@Param("id") Long idUtilisateur);
 
+    boolean existsByRoles_NomRole(String nomRole);
+
 }

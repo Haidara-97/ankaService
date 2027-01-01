@@ -1,10 +1,13 @@
 package com.example.ankaservice.DTO.Request;
 
+import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.NotNull;
 
 import java.time.LocalDate;
 
 public class DTORequestDemande {
+
+    @NotBlank(message = "La description de votre besoin est obligatoire.")
     private String descriptionDemande;
 
     @NotNull(message = "L'identifiant du service est obligatoire")

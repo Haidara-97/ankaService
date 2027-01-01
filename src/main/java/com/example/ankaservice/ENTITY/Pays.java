@@ -1,13 +1,12 @@
 package com.example.ankaservice.ENTITY;
 
 import jakarta.persistence.*;
-import lombok.Data;
 
 import java.util.List;
 
 @Entity
 @Table(name = "Pays")
-@Data
+
 public class Pays {
 
         @Id
@@ -20,5 +19,29 @@ public class Pays {
 
         @OneToMany(mappedBy = "pays")
         private List<Ville> villes;
-    }
+
+        public Long getIdPays() {
+                return idPays;
+        }
+
+        public void setIdPays(Long idPays) {
+                this.idPays = idPays;
+        }
+
+        public String getName() {
+                return name;
+        }
+
+        public void setName(String name) {
+                this.name = name;
+        }
+
+        public List<Ville> getVilles() {
+                return villes;
+        }
+
+        public void setVilles(List<Ville> villes) {
+                this.villes = villes;
+        }
+}
 

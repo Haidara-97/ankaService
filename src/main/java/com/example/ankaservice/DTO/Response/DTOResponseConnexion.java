@@ -5,15 +5,20 @@ public class DTOResponseConnexion {
     private String accessToken;
     private String refreshToken;
     private String tokenType;
+    private boolean changementMotDePasseObligatoire;
+
 
     public DTOResponseConnexion(
             String accessToken,
             String refreshToken,
-            String tokenType
+            String tokenType,
+            boolean changementMotDePasseObligatoire
     ) {
         this.accessToken = accessToken;
         this.refreshToken = refreshToken;
         this.tokenType = tokenType;
+        this.changementMotDePasseObligatoire =
+                changementMotDePasseObligatoire;
     }
 
     public String getAccessToken() {
@@ -25,8 +30,14 @@ public class DTOResponseConnexion {
         return refreshToken;
     }
 
+    public boolean isChangementMotDePasseObligatoire() {
+        return changementMotDePasseObligatoire;
+    }
+
     public String getTokenType() {
         return tokenType;
+
+
     }
 }
 

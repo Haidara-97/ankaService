@@ -9,6 +9,9 @@ import org.springframework.web.bind.annotation.RestControllerAdvice;
 import com.example.ankaservice.EXCEPTION.InscriptionException;
 import org.springframework.dao.DataIntegrityViolationException;
 import com.example.ankaservice.EXCEPTION.VerificationTelephoneException;
+import com.example.ankaservice.EXCEPTION.DemandeException;
+import org.springframework.web.bind.MethodArgumentNotValidException;
+import org.springframework.validation.FieldError;
 
 @RestControllerAdvice
 public class GestionnaireGlobalExceptions {
@@ -68,6 +71,31 @@ public class GestionnaireGlobalExceptions {
         return ResponseEntity
                 .status(HttpStatus.BAD_REQUEST)
                 .body(exception.getMessage());
+    }
+
+    @ExceptionHandler(DemandeException.class)
+    public ResponseEntity<String> gererDemandeException(
+            DemandeException exception
+    ) {
+        return ResponseEntity
+                .status(HttpStatus.BAD_REQUEST)
+                .body(exception.getMessage());
+    }
+
+    @ExceptionHandler(MethodArgumentNotValidException.class)
+    public ResponseEntity<String> gererErreurValidation(
+            MethodArgumentNotValidException exception
+    ) {
+
+        FieldError erreur = exception.getBindingResult().getFieldError();
+
+        String message = erreur != null
+                ? erreur.getDefaultMessage()
+                : "Les informations fournies sont invalides.";
+
+        return ResponseEntity
+                .status(HttpStatus.BAD_REQUEST)
+                .body(message);
     }
 
 }
